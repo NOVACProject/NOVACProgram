@@ -1,14 +1,38 @@
-# Visual Studio generated .editorconfig file with C++ settings.
+# NOVAC shared .editorconfig
+# Identical copies live in MobileDOAS, NovacProgram, NovacPPP and SpectralEvaluation. Change all four together.
+# Encodes the NOVAC coding standard (see CLAUDE.md, "NOVAC coding standard").
 root = true
 
-[*.{c++,cc,cpp,cppm,cxx,h,h++,hh,hpp,hxx,inl,ipp,ixx,tlh,tli}]
+# ---- All text files ----
+[*]
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+insert_final_newline = true
+# Line endings are handled by git (.gitattributes: * text=auto), so end_of_line is intentionally not set.
+
+# Leave Visual Studio project/resource files as the IDE writes them
+[*.{sln,vcxproj,filters,user,rc,rc2}]
+indent_style = unset
+indent_size = unset
+trim_trailing_whitespace = unset
+insert_final_newline = unset
+
+[*.md]
+trim_trailing_whitespace = false
+
+# ---- C / C++ sources ----
+[*.{c++,cc,cpp,cppm,cxx,c,h,h++,hh,hpp,hxx,inl,ipp,ixx,tlh,tli}]
+charset = utf-8
+max_line_length = 120
 
 # Visual C++ Code Style settings
-
-cpp_generate_documentation_comments = doxygen_slash_star
+# Documentation comments: /// lines with @param / @return
+cpp_generate_documentation_comments = doxygen_triple_slash
 
 # Visual C++ Formatting settings
 
+# Indentation
 cpp_indent_braces = false
 cpp_indent_multi_line_relative_to = innermost_parenthesis
 cpp_indent_within_parentheses = indent
@@ -21,11 +45,14 @@ cpp_indent_goto_labels = one_left
 cpp_indent_preprocessor = leftmost_column
 cpp_indent_access_specifiers = false
 cpp_indent_namespace_contents = false
+# Comments get the same indentation as the code they document (see CLAUDE.md)
 cpp_indent_preserve_comments = false
-cpp_new_line_before_open_brace_namespace = ignore
-cpp_new_line_before_open_brace_type = true
-cpp_new_line_before_open_brace_function = true
-cpp_new_line_before_open_brace_block = true
+
+# New lines: Allman braces, else/catch on their own line
+cpp_new_line_before_open_brace_namespace = new_line
+cpp_new_line_before_open_brace_type = new_line
+cpp_new_line_before_open_brace_function = new_line
+cpp_new_line_before_open_brace_block = new_line
 cpp_new_line_before_open_brace_lambda = ignore
 cpp_new_line_scope_braces_on_separate_lines = false
 cpp_new_line_close_brace_same_line_empty_type = false
@@ -33,6 +60,8 @@ cpp_new_line_close_brace_same_line_empty_function = false
 cpp_new_line_before_catch = true
 cpp_new_line_before_else = true
 cpp_new_line_before_while_in_do_while = false
+
+# Spacing
 cpp_space_before_function_open_parenthesis = remove
 cpp_space_within_parameter_list_parentheses = false
 cpp_space_between_empty_parameter_list_parentheses = false
@@ -66,4 +95,6 @@ cpp_space_around_binary_operator = insert
 cpp_space_around_assignment_operator = insert
 cpp_space_pointer_reference_alignment = left
 cpp_space_around_ternary_operator = insert
+
+# Wrapping: keep existing one-line inline functions (e.g. getters in headers) as they are
 cpp_wrap_preserve_blocks = one_liners
