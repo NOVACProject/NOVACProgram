@@ -1,9 +1,17 @@
-# Line endings: LF in the repository, native line endings in the working tree.
-# .editorconfig intentionally does not set end_of_line and relies on this file.
+# NOVAC shared .gitattributes
+# Identical copies live in MobileDOAS, NovacProgram, NovacPPP and SpectralEvaluation. Change all four together.
+# Line endings: text files are stored with LF and checked out with the platform's native ending.
+# The shared .editorconfig relies on this and does not set end_of_line.
 * text=auto
 
-# Visual Studio solution files are always CRLF
+# Files that need a fixed line ending wherever they are checked out
 *.sln text eol=crlf
+*.vcxproj text eol=crlf
+*.filters text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.sh text eol=lf
+# .rc files are left to text=auto: the resource editor may write them as UTF-16, which must not be converted as text.
 
 # Binary files: never convert or diff as text
 *.a binary
@@ -11,11 +19,16 @@
 *.bmp binary
 *.db binary
 *.dll binary
+*.doc binary
 *.docx binary
 *.exe binary
+*.gif binary
 *.ico binary
 *.jpg binary
 *.lib binary
 *.ncb binary
+*.pak binary
 *.pdf binary
 *.png binary
+*.xlsx binary
+*.zip binary
