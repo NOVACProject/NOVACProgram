@@ -16,9 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         configuration: [Release, Debug]
-        # The program is built and shipped as 32-bit. External/ only contains a 32-bit curl,
-        # so the x64 configurations cannot link until 64-bit curl libraries are added.
-        platform: [x86]
+        platform: [x86, x64]
 
     steps:
     - uses: actions/checkout@v4

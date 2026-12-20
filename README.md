@@ -21,17 +21,11 @@ From a Visual Studio 2026 Developer Command Prompt:
 
 ```
 msbuild NovacMasterProgram.sln /m /p:Configuration=Release /p:Platform=x86
+msbuild NovacMasterProgram.sln /m /p:Configuration=Release /p:Platform=x64
 ```
 
-### Build status
+### Platforms
 
-| Configuration | Status |
-|---|---|
-| Release, x86 (32-bit) | Builds |
-| Debug, x86 (32-bit) | Builds |
-| Release, x64 (64-bit) | Does not build: fails at link time |
-| Debug, x64 (64-bit) | Does not build: fails at link time |
+All four configurations (Release and Debug, x86 and x64) build, and CI builds all of them on every push. The program is released as **32-bit (x86)**.
 
-The program is built and released as **32-bit (x86)**.
-
-**Why x64 does not build:** the bundled curl library in `External/curl-7.74.0-win32-mingw` is a 32-bit build only, so the 64-bit link fails with unresolved `curl_*` symbols. Everything else, including NetCDF (which ships both `x86` and `x64` libraries in `External/NetCdf_4_7_2`), already compiles for x64. Building 64-bit requires adding a 64-bit curl build to `External/` and pointing the x64 configurations at it.
+The SFTP upload uses libcurl from `External/curl`, which has a DLL for each platform. The build copies the right `libcurl.dll` next to `NovacProgram.exe`. See `External/curl/Readme.txt` for how it was built and how to update it.
