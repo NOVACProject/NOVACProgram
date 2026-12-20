@@ -835,6 +835,7 @@ void CPostFluxDlg::InitializeControls()
         m_gasCombo.InsertString(k, m_calculator->m_specie[k]);
     }
     m_gasCombo.SetCurSel(0);
+    m_curSpecie = 0;
 
     // Initialize the legend
     InitLegend();
@@ -1186,7 +1187,7 @@ void CPostFluxDlg::OnCalcFlux()
     m_calculator->m_wind.SetWindError(m_fluxErrorDlg.m_windError);
 
     // Calculate the flux
-    m_calculator->CalculateFlux(m_curScan);
+    m_calculator->CalculateFlux(m_curScan, m_calculator->m_specie[m_curSpecie]);
 
     double flux = Convert(m_calculator->m_flux);
 
@@ -1253,8 +1254,6 @@ void CPostFluxDlg::OnResetDeletion()
 
 void CPostFluxDlg::OnChangeGas()
 {
-    CString gas;
-
     // If no ev.log has been opened yet
     if (m_calculator == nullptr)
     {
@@ -1263,10 +1262,6 @@ void CPostFluxDlg::OnChangeGas()
 
     // Get the specie
     m_curSpecie = m_gasCombo.GetCurSel();
-    m_gasCombo.GetLBText(m_curSpecie, gas);
-
-    // Get the gas factor (conversion from ppmm to mg/m^2)
-    m_calculator->m_gasFactor = Common::GetGasFactor(gas);
 
     // Redraw the screen
     DrawScan();
@@ -1507,7 +1502,7 @@ void CPostFluxDlg::OnCalculateFlux_AllScansInPlume()
         SetDlgItemText(IDC_EDIT_OFFSET, str);
 
         // Calculate the flux
-        m_calculator->CalculateFlux(m_curScan);
+        m_calculator->CalculateFlux(m_curScan, m_calculator->m_specie[m_curSpecie]);
 
         double flux = Convert(m_calculator->m_flux);
 

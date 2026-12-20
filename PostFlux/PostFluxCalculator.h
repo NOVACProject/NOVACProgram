@@ -32,17 +32,14 @@ public:
     /** The resulting flux, in kg/s */
     double m_flux;
 
-    /** The gasfactor for the current gas, converts from ppm*m to mg/m^2 */
-    double m_gasFactor;
-
     /** The post-flux log */
     CString m_logFile;
 
     // ------------------ METHODS -----------------------
 
-    /** Calculates the flux from the given scan with the given
+    /** Calculates the flux of the given specie from the given scan with the given
         metrological conditions. */
-    double CalculateFlux(int scanNr);
+    double CalculateFlux(int scanNr, const CString& specie);
 
     /** Calculates the offset for the given scan. If anyone of the parameters
         'chi2Limit', 'intensAbove', or 'intensBelow' is supplied it will be

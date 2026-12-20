@@ -8,7 +8,6 @@ using namespace PostFlux;
 CPostFluxCalculator::CPostFluxCalculator(void)
 {
     m_scanNum = 0;
-    m_gasFactor = GASFACTOR_SO2;
 
     m_compass = 0;
     m_coneAngle = 90.0;
@@ -22,10 +21,10 @@ CPostFluxCalculator::~CPostFluxCalculator(void)
 }
 
 
-double CPostFluxCalculator::CalculateFlux(int scanNr)
+double CPostFluxCalculator::CalculateFlux(int scanNr, const CString& specie)
 {
     double plumeCentre1, plumeCentre2, plumeCompleteness, plumeEdge_low, plumeEdge_high;
-    const std::string specieName = std::string((LPCSTR)m_specie[m_curSpecie]);
+    const std::string specieName = std::string((LPCSTR)specie);
 
     // Write the header of the flux-log file, if necessary
     WriteFluxLogHeader(scanNr);
