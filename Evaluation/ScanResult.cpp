@@ -227,7 +227,6 @@ int CScanResult::CalculateFlux(const std::string& specie, const CWindField& wind
     double gasFactor = Common::GetGasFactor(CString(specie.c_str()));
     if (gasFactor == -1)
     {
-        // spec.m_logFileHandler.WriteErrorMessage(TEXT("No GasFactor defined for: " + specie));
         return 1;
     }
 
@@ -741,18 +740,6 @@ double CScanResult::GetPitch() const
 
     const novac::CSpectrumInfo& info = m_specInfo.at(0);
     return info.m_pitch;
-}
-
-/** Returns the name of the requested spectrum */
-std::string CScanResult::GetName(int index) const
-{
-    if (!IsValidSpectrumIndex(index))
-    {
-        return "";
-    }
-
-    const novac::CSpectrumInfo& info = m_specInfo.at(index);
-    return info.m_name;
 }
 
 /** Returns the serial-number of the spectrometer that collected this scan */

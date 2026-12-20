@@ -303,7 +303,6 @@ BOOL CPostFluxDlg::OnInitDialog()
     // enable all the buttons and controls...
     m_editTilt.EnableWindow(FALSE);
     m_coneangleCombo.EnableWindow(FALSE);
-    //m_instrumentTypeCombo.EnableWindow(FALSE);
     m_calcFluxBtn.EnableWindow(FALSE);
     m_editWindSpeed.EnableWindow(FALSE);
     m_editWindDirection.EnableWindow(FALSE);
@@ -738,13 +737,10 @@ void CPostFluxDlg::DrawScan()
         SetDlgItemText(IDC_STATIC_CHISQUARE, scalingStr);
     }
 
-    // Draw the plume-centre position (if known);
     if (inplume)
     {
         m_scanGraph.DrawLine(Graph::VERTICAL, plumeCentre1, RGB(255, 255, 0), Graph::STYLE_DASHED);
 
-        //m_scanGraph.DrawLine(Graph::VERTICAL, plumeEdge_low,  RGB(150, 150, 0), Graph::STYLE_DASHED);
-        //m_scanGraph.DrawLine(Graph::VERTICAL, plumeEdge_high, RGB(150, 150, 0), Graph::STYLE_DASHED);
     }
 
     // If this is not a normal scan then we cannot calculate any flux for it...
@@ -771,7 +767,6 @@ void CPostFluxDlg::InitializeControls()
     // enable all the buttons and controls...
     m_editTilt.EnableWindow(TRUE);
     m_coneangleCombo.EnableWindow(TRUE);
-    //m_instrumentTypeCombo.EnableWindow(TRUE);
     m_calcFluxBtn.EnableWindow(TRUE);
     m_editWindSpeed.EnableWindow(TRUE);
     m_editWindDirection.EnableWindow(TRUE);
@@ -1120,7 +1115,6 @@ void CPostFluxDlg::RetrieveWindField()
 void CPostFluxDlg::OnCalcFlux()
 {
     CString compass, ph, coneAngle, str, tilt;
-    //  double tmpDouble;
     int ret; // return value from sscanf
 
 #ifdef _DEBUG
@@ -1209,7 +1203,6 @@ void CPostFluxDlg::OnCalcFlux()
     if (diffMem.Difference(oldMem, newMem))
     {
         diffMem.DumpStatistics();
-        //      diffMem.DumpAllObjectsSince();
     }
 #endif
 }

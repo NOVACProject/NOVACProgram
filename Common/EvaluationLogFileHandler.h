@@ -110,10 +110,6 @@ protected:
     void ResetScanInformation();
 
     /** Makes a quick scan through the evaluation-log
-        to count the number of scans in it */
-    long CountScansInFile();
-
-    /** Makes a quick scan through the evaluation-log
         to get the start-times of each scan.
         @return the number of scans in the file */
     long GetScanStartTimes(CArray<novac::CDateTime*, novac::CDateTime*>& array);

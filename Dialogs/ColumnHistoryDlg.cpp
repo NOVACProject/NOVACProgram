@@ -251,10 +251,6 @@ void ColumnHistoryDlg::ReadEvalLogs()
     utc->tm_min = 0;
     utc->tm_sec = 0;
 
-    // Read last 30 days worth of eval logs
-    //int index = 0;
-    //const int BUFFER_SIZE = 3000;
-    //double time[BUFFER_SIZE], column[BUFFER_SIZE];
     CString path, dateStr;
     CWaitCursor wait;
     for (int day = 0; day < 30; day++)

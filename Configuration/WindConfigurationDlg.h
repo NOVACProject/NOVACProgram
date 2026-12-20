@@ -51,10 +51,6 @@ protected:
     double maxAngle; // degrees
     int stablePeriod; // scans
     double minPeakColumn; // ppmm
-    int motorStepsComp; // steps
-    double desiredAngle, desiredDistance, desiredSwitchRange;
-    int useCalcWind;
-    int useAngle;
 
 
     /** The edit-boxes on the screen */

@@ -724,7 +724,6 @@ int ImportScanDOASSpectraInDirectory(const CArray<CString*, CString*>& m_spectru
             // Check if we should continue running
             if (wnd->m_running == false)
             {
-                //              wnd->SendMessage(WM_DONE, specIndex + skyIndex + darkIndex - 2 - startIndex);
                 return 0;
             }
 

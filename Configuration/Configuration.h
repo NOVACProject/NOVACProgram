@@ -250,10 +250,6 @@ public:
         /** Resets all values to default */
         void Clear();
 
-        /** This is true if we should let the program change the setup of the
-                instrument automatically. This only works for Heidelberg (V-II) instruments */
-        int automaticSetupChange;
-
         /** This is true if we should trust and use the values for
                 wind-direction and plume-height calculated by the program */
         int useCalculatedPlumeParameters;
@@ -371,7 +367,6 @@ public:
         CString userName;       // the user name at the FTP-server
         CString password;       // the password at the FTP-server
         CString protocol;       // the protocol to use, must be either FTP or SFTP
-        int ftpStatus;      // not used?
         int ftpStartTime;   // the time of day when to start uploading (seconds since midnight)
         int ftpStopTime;    // the time of day when to stop uploading (seconds since midnight)
     };

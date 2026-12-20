@@ -166,7 +166,6 @@ bool ResultShouldBeShown(const RatioCalculationResult* result, int resultFilterO
         return result->SignificantMinorSpecieDetection();
     }
 
-    // resultFilterOption == 0 means show everything.
     return true;
 }
 

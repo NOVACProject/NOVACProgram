@@ -2,10 +2,8 @@
 
 #include "ConfigureCOMPortDlg.h"
 #include "EvaluationConfigurationDlg.h"
-#include "DarkConfigurationDlg.h"
 #include "LocationConfigurationDlg.h"
 #include "WindConfigurationDlg.h"
-#include "VIIAdvancedConfigurationDlg.h"
 #include "ConfigurationTreeCtrl.h"
 #include "CCalibrationConfigurationDlg.h"
 #include <afxwin.h>
@@ -99,6 +97,5 @@ public:
     bool m_showWindPage;
 
     /** m_showVIIPage is true if the Version-II configuration page is visible */
-    //bool m_showVIIPage;
 };
 }

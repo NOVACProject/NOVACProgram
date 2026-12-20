@@ -23,10 +23,6 @@ CSpectrometerHistory::CSpectrometerHistory(void)
 
 CSpectrometerHistory::~CSpectrometerHistory(void)
 {
-    //if(m_scanInfo.GetCount() > 0)
-    // m_scanInfo.RemoveAll();
-    //if(m_windMeasurementTimes.GetCount() > 0)
-    // m_windMeasurementTimes.RemoveAll();
 }
 
 void CSpectrometerHistory::AppendScanResult(const CScanResult& result, const std::string& specie)
@@ -198,11 +194,6 @@ void CSpectrometerHistory::AppendInstrumentCalibration(const CDateTime& timeOfSc
     newInfo.startTime = timeOfScan;
     newInfo.arrived.SetToNow();
     newInfo.pixelToWavelengthPolynomial = calibration->pixelToWavelengthPolynomial;
-
-    if (calibration->instrumentLineShapeParameter != nullptr)
-    {
-        newInfo.instrumentFwhm = calibration->instrumentLineShapeParameter->Fwhm();
-    }
 
     m_instrumentCalibration.push_back(newInfo);
 
@@ -668,4 +659,3 @@ double CSpectrometerHistory::GetColumnMax(int scansToAverage)
 
     return maxColumn;
 }
-

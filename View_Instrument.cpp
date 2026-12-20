@@ -121,7 +121,6 @@ BOOL CView_Instrument::OnInitDialog()
     m_batteryGraph.SetMinimumRangeY(1.0);
     m_batteryGraph.SetGridColor(RGB(255, 255, 255));
     m_batteryGraph.SetBackgroundColor(RGB(0, 0, 0));
-    //m_batteryGraph.SetRange(0, 24*3600-1, 0, 0, 20, 0);
     m_batteryGraph.HideXScale();
     SetRange(m_batteryGraph, 20);
 
@@ -137,7 +136,6 @@ BOOL CView_Instrument::OnInitDialog()
     m_temperatureGraph.SetMinimumRangeY(1.0);
     m_temperatureGraph.SetGridColor(RGB(255, 255, 255));
     m_temperatureGraph.SetBackgroundColor(RGB(0, 0, 0));
-    //m_temperatureGraph.SetRange(0, 24*3600-1, 0, 0, 60, 0);
     SetRange(m_temperatureGraph, 60);
 
     // 3. The exposure time graph
@@ -152,7 +150,6 @@ BOOL CView_Instrument::OnInitDialog()
     m_expTimeGraph.SetMinimumRangeY(1.0);
     m_expTimeGraph.SetGridColor(RGB(255, 255, 255));
     m_expTimeGraph.SetBackgroundColor(RGB(0, 0, 0));
-    //m_expTimeGraph.SetRange(0, 24*3600-1, 0, 0, 1000, 0);
     SetRange(m_expTimeGraph, 1000);
 
     // 4. The data-link speed graph
@@ -166,7 +163,6 @@ BOOL CView_Instrument::OnInitDialog()
     m_linkSpeedGraph.SetMinimumRangeY(1.0);
     m_linkSpeedGraph.SetGridColor(RGB(255, 255, 255));
     m_linkSpeedGraph.SetBackgroundColor(RGB(0, 0, 0));
-    //m_linkSpeedGraph.SetRange(0, 24*3600-1, 0, 0, 1000, 0);
     SetRange(m_linkSpeedGraph, 1000);
 
     // if there are no spectrometers then we don't have anything more to do
@@ -403,7 +399,6 @@ void CView_Instrument::DrawLinkSpeedGraph()
         m_linkSpeedGraph.SetYUnits("Link [kB/s]");
     }
     maxDataRate /= divisor;
-    //m_linkSpeedGraph.SetRangeY(0, maxDataRate, 0);
     SetRange(m_linkSpeedGraph, maxDataRate + 5);
 
     // loop through all spectrometers

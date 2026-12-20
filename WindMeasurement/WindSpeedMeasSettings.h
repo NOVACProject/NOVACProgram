@@ -25,9 +25,6 @@ public:
     /** The minimum column value that will be taken into account */
     double columnMin;
 
-    /** The minimum sigma - level (???) */
-    double sigmaMin;
-
     /** The plume height */
     double plumeHeight;
 

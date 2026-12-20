@@ -649,14 +649,6 @@ CEvaluationResult CScanEvaluation::FindOptimumShiftAndSqueeze(const CEvaluationB
 
     // 1. Find the spectrum with the highest column value
 
-    // 2. Make sure that this spectrum was ok and that the column-value is high enough
-    //double columnError        = result->GetColumnError(m_indexOfMostAbsorbingSpectrum, specieNum); // <-- the column error that corresponds to the highest column-value
-    //double highestColumn  = result->GetColumn(m_indexOfMostAbsorbingSpectrum, specieNum);
-    //if(highestColumn < 2 * columnError){
-    //  ShowMessage("Could not determine optimal shift & squeeze. Maximum column is too low.");
-    //  return;
-    //}
-
     // 2. Tell the user
     message.Format("ReEvaluating spectrum number %d to determine optimum shift and squeeze", m_indexOfMostAbsorbingSpectrum);
     ShowMessage(message);
@@ -726,4 +718,3 @@ CEvaluationResult CScanEvaluation::FindOptimumShiftAndSqueeze(const CEvaluationB
 
     return newResult;
 }
-

@@ -190,7 +190,6 @@ void CRealTimeCalibration::AppendMessageToLog(const Evaluation::CSpectrometer& s
         fprintf(f, "\n");
 
         fclose(f);
-        // UploadToNOVACServer(debugFile, thisVolcano, false);
     }
 }
 
@@ -349,9 +348,6 @@ bool CRealTimeCalibration::RunInstrumentCalibration(
                 ReplaceReferences(referencesCreated, spectrometer.m_scanner.spec[spectrometerIdx]);
                 spectrometer.m_fitWindows[0] = spectrometer.m_settings.channel[0].fitWindow;
 
-                // Save the updated settings to file
-                // FileHandler::CConfigurationFileHandler writer;
-                // writer.WriteConfigurationFile(settings);
             }
         }
 

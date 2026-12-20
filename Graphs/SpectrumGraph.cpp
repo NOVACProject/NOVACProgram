@@ -38,8 +38,6 @@ void CSpectrumGraph::OnMouseMove(UINT nFlags, CPoint point)
     alpha = (point.y - m_rectPlot.top) / (double)(m_rectPlot.bottom - m_rectPlot.top);
     m_curIntens = alpha * m_axisOptions.first.bottom + (1 - alpha) * m_axisOptions.first.top;
 
-    //  parentWnd->PostMessage(WM_SHOW_LATLONG);
-
     // If the user is dragging with the left mouse button pressed
     if (nFlags & MK_LBUTTON)
     {
@@ -101,10 +99,6 @@ void CSpectrumGraph::OnLButtonUp(UINT nFlags, CPoint point)
 
         parentWnd->PostMessage(WM_ZOOM);
     }
-    else
-    {
-        //   parentWnd->PostMessage(WM_LBU_IN_GPSPLOT);
-    }
 }
 
 void CSpectrumGraph::OnLButtonDown(UINT nFlags, CPoint point)
@@ -133,7 +127,6 @@ void CSpectrumGraph::OnLButtonDown(UINT nFlags, CPoint point)
     // Copy the m_dcPlot to m_dcRoute!
     m_dcRoute.BitBlt(0, 0, m_nClientWidth, m_nClientHeight, &m_dcPlot, 0, 0, SRCCOPY);
 
-    //  parentWnd->PostMessage(WM_LBD_IN_GPSPLOT);
 }
 
 void CSpectrumGraph::OnRButtonDown(UINT nFlags, CPoint point)

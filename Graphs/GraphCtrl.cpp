@@ -1318,7 +1318,6 @@ void CGraphCtrl::SetGridSpacing(double& lower, double& upper, int dim, NUMBER_FO
         case FORMAT_BINARY:
             intervals[0] = 1.0f;
             nIntervals = 1;
-            //double log2 = log10(range) / log10(2);
             magnitude = pow(2, round(log10(range) / log10(2))) / 4;  // The order of magnitude of the range;
             rangeNorm = range / magnitude;
             break;

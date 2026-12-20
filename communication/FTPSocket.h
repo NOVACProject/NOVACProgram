@@ -162,7 +162,6 @@ public:
     struct ftpParam
     {
         char m_serverIP[256];
-        int m_serverPort;
         int m_serverDataPort;
         CString userName;
         CString password;

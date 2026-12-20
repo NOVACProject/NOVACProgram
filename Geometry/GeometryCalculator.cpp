@@ -388,31 +388,12 @@ bool CGeometryCalculator::GetPlumeHeight_Fuzzy(const CGPSData source, const CGPS
     //double diff2          = fabs(GetWindDirection(source, guess + h, gps[lowerScanner], compass[lowerScanner], plumeCentre[lowerScanner], coneAngle[lowerScanner], tilt[lowerScanner]) -
     //                               GetWindDirection(source, guess + h, gps[upperScanner], compass[upperScanner], plumeCentre[upperScanner], coneAngle[upperScanner], tilt[upperScanner]));
 
-    //if(diff == diff2)
-    //  return false; // error
-
     //// The sign of the local derivative
     //int sign = (diff2 > diff) ? -1 : 1;
-
-    //// Now make a step in the opposite direction of the derivative.
-    ////    Make a line search to find the optimal step to take
-    //int nIterations = 0;
-    //while(diff > maxDiff || nIterations == 0){// make at least 1 iteration
-    //  guess           = guess + sign * diff;
-
-    //  diff            = fabs(GetWindDirection(source, guess,       gps[lowerScanner], compass[lowerScanner], plumeCentre[lowerScanner], coneAngle[lowerScanner], tilt[lowerScanner]) -
-    //                                 GetWindDirection(source, guess,       gps[upperScanner], compass[upperScanner], plumeCentre[upperScanner], coneAngle[upperScanner], tilt[upperScanner]));
-    //
-    //  // Increase and check the number of iterations
-    //  if(nIterations++ > 100){
-    //      return false;
-    //  }
-    //}
 
     //// Return our guess
     //plumeHeight = guess;
 
-    //return true;
 }
 
 /** Calculates the direction of a ray from a cone-scanner with the given angles.
@@ -722,4 +703,3 @@ double CGeometryCalculator::GetWindDirection(const CGPSData source, const CGPSDa
 
     return wd;
 }
-

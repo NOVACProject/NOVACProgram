@@ -30,7 +30,6 @@ bool CFTPSocket::Login(const CString& ftpServerIP, const CString& userName, cons
     }
 
     sprintf_s(m_serverParam.m_serverIP, sizeof(m_serverParam.m_serverIP), "%s", (LPCSTR)ftpServerIP);
-    m_serverParam.m_serverPort = ftpPort;
     m_serverParam.userName = userName;
     m_serverParam.password = pwd;
 
@@ -379,7 +378,6 @@ void CFTPSocket::WriteVectorFile(CString fileName, const TByteVector& vBuffer, l
         CString message;
         message.Format("%s cannot be written", (LPCSTR)fileName);
         ShowMessage(message);
-        //ShowMessage("fileList.txt can not be written");
         return;
     }
     if (!vBuffer.empty())
@@ -640,7 +638,6 @@ int CFTPSocket::GetMsgCode(CString& ftpMsg)
     {
         m_ftpCode.RemoveAll();
     }
-    //int stopPos = ftpMsg.ReverseFind('\n') -1;
     do
     {
         curWordPos = 0;

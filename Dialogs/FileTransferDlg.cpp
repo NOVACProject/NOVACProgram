@@ -15,7 +15,6 @@ using namespace Dialogs;
 
 //ftp functions
 UINT DownloadFileListWithFTP(LPVOID pParam);
-//UINT DownloadDiskWithFTP(LPVOID pParam);
 UINT DownloadFolderWithFTP(LPVOID pParam);
 UINT DownloadFileWithFTP(LPVOID pParam);
 UINT ViewFileByFTP(LPVOID pParam);
@@ -26,7 +25,6 @@ UINT ExpandFolderByFTP(LPVOID pParam);
 //serial functions
 UINT DownloadFileWithSerial(LPVOID pParam);
 UINT DownloadFolderWithSerial(LPVOID pParam);
-//UINT DownloadDiskWithSerial(LPVOID pParam);
 UINT DownloadFileListWithSerial(LPVOID pParam);
 UINT ViewFileBySerial(LPVOID pParam);
 UINT DeleteFileBySerial(LPVOID pParam);
@@ -64,7 +62,6 @@ UINT DownloadFileListWithSerial(LPVOID pParam)
     }
     dlg->m_fileStatusEdit.SetWindowText("Finish downloading file list from disk A and disk B");
 
-    //dlg->m_SerialController->StartTx();
     time(&tStop);
     msg.Format("Finsh downloading file list\r\nUsed %d seconds", static_cast<int>(tStop - tStart));
     dlg->m_fileStatusEdit.SetWindowText(msg);
@@ -512,7 +509,6 @@ UINT ViewFileByFTP(LPVOID pParam)
     }
     time(&stopTime);
     dlg->m_ftpController->Disconnect();
-    //  dlg->m_ftpController->m_dataSpeed = (dlg->m_ftpController->m_remoteFileSize/1024.0)/(stopTime - startTime);
     msg.Format("%s was downloaded. The downloading spent %d seconds", (LPCSTR)fileName, static_cast<int>(stopTime - startTime));
     dlg->m_fileStatusEdit.SetWindowText(msg);
     //show content
@@ -1282,14 +1278,6 @@ void CFileTransferDlg::OnDownloadDisk()
 
     m_storagePath.Format(localFolderName);
     m_curScanner = curScanner;
-    if (m_communicationType == SERIAL_CONNECTION)
-    {
-        //  AfxBeginThread(DownloadDiskWithSerial,this,THREAD_PRIORITY_NORMAL,0,0,NULL);
-    }
-    else
-    {
-        //  AfxBeginThread(DownloadDiskWithFTP,this,THREAD_PRIORITY_NORMAL,0,0,NULL);
-    }
 }
 
 void CFileTransferDlg::OnUploadFile()
@@ -1787,7 +1775,6 @@ void CFileTransferDlg::OnBnClickedBrowseButton()
 void CFileTransferDlg::OnBnClickedOk()
 {
     // TODO: Add your control notification handler code here
-//  CloseSerialPort();
     DisconnectPrevScanner(m_curScanner);
     OnOK();
 }

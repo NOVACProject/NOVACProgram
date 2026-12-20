@@ -311,13 +311,11 @@ copy "$(SolutionDir)External\curl-7.74.0-win32-mingw\bin\libcrypto-1_1.dll" "$(S
     <ClCompile Include="Configuration\ConfigurationFileHandler.cpp" />
     <ClCompile Include="Configuration\ConfigurationTreeCtrl.cpp" />
     <ClCompile Include="Configuration\ConfigureCOMPortDlg.cpp" />
-    <ClCompile Include="Configuration\DarkConfigurationDlg.cpp" />
     <ClCompile Include="Configuration\EvaluationConfigurationDlg.cpp" />
     <ClCompile Include="Configuration\GlobalConfiguration.cpp" />
     <ClCompile Include="Configuration\LocationConfigurationDlg.cpp" />
     <ClCompile Include="Configuration\ScannerConfiguration.cpp" />
     <ClCompile Include="Configuration\SystemConfigurationPage.cpp" />
-    <ClCompile Include="Configuration\VIIAdvancedConfigurationDlg.cpp" />
     <ClCompile Include="Configuration\WindConfigurationDlg.cpp" />
     <ClCompile Include="CustomSpectrometerModelDlg.cpp" />
     <ClCompile Include="Dialogs\CCalibratePixelToWavelengthDialog.cpp" />
@@ -354,7 +352,6 @@ copy "$(SolutionDir)External\curl-7.74.0-win32-mingw\bin\libcrypto-1_1.dll" "$(S
     <ClCompile Include="Dialogs\MergeEvalLogDlg.cpp" />
     <ClCompile Include="Dialogs\SpectrometerCalibrationDlg.cpp" />
     <ClCompile Include="Dialogs\SplitPakFilesDlg.cpp" />
-    <ClCompile Include="Dialogs\SummarizeFluxDataDlg.cpp" />
     <ClCompile Include="DlgControls\CGridListCtrlEx\CGridColumnTraitCombo.cpp" />
     <ClCompile Include="DlgControls\CGridListCtrlEx\CGridColumnTraitDateTime.cpp" />
     <ClCompile Include="DlgControls\CGridListCtrlEx\CGridColumnTraitEdit.cpp" />
@@ -851,13 +848,11 @@ copy "$(SolutionDir)External\curl-7.74.0-win32-mingw\bin\libcrypto-1_1.dll" "$(S
     <ClInclude Include="Configuration\ConfigurationFileHandler.h" />
     <ClInclude Include="Configuration\ConfigurationTreeCtrl.h" />
     <ClInclude Include="Configuration\ConfigureCOMPortDlg.h" />
-    <ClInclude Include="Configuration\DarkConfigurationDlg.h" />
     <ClInclude Include="Configuration\EvaluationConfigurationDlg.h" />
     <ClInclude Include="Configuration\GlobalConfiguration.h" />
     <ClInclude Include="Configuration\LocationConfigurationDlg.h" />
     <ClInclude Include="Configuration\ScannerConfiguration.h" />
     <ClInclude Include="Configuration\SystemConfigurationPage.h" />
-    <ClInclude Include="Configuration\VIIAdvancedConfigurationDlg.h" />
     <ClInclude Include="Configuration\WindConfigurationDlg.h" />
     <ClInclude Include="Dialogs\ConfigurationDlg.h" />
     <ClInclude Include="Dialogs\DarkSettingsDialog.h" />
@@ -879,7 +874,6 @@ copy "$(SolutionDir)External\curl-7.74.0-win32-mingw\bin\libcrypto-1_1.dll" "$(S
     <ClInclude Include="Dialogs\SimplePropertySheet.h" />
     <ClInclude Include="Dialogs\MergeEvalLogDlg.h" />
     <ClInclude Include="Dialogs\SplitPakFilesDlg.h" />
-    <ClInclude Include="Dialogs\SummarizeFluxDataDlg.h" />
     <ClInclude Include="DlgControls\GridCtrl\CellRange.h" />
     <ClInclude Include="DlgControls\GridCtrl\GridCell.h" />
     <ClInclude Include="DlgControls\GridCtrl\GridCellBase.h" />

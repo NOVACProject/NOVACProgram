@@ -472,8 +472,6 @@ bool CReEvaluator::AppendResultToEvaluationLog(const Evaluation::CScanResult& re
         // The 'flag' - solenoid or diffusor plate
         fprintf(f, "%d\t", info.m_flag);
 
-        //      fprintf(f, "%.0lf\t", spec.MaxValue(m_window[m_curWindow].fitLow, m_window[m_curWindow].fitHigh));
-
         // the number of references
         int nRef = window.NumberOfReferences();
         if (window.fitType == novac::FIT_TYPE::FIT_HP_SUB || window.fitType == novac::FIT_TYPE::FIT_POLY)

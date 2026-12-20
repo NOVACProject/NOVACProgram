@@ -271,10 +271,6 @@ void CCompositionMeasurement::StartCompositionMeasurement(const Evaluation::CSpe
     fprintf(f, "%% If RealTime=0 then the spectra will be added to work.pak one scan at a time\n");
     fprintf(f, "REALTIME=0\n\n");
 
-    // 3e. Write the motor information
-    //fprintf(f, "%% StepsPerRound defines the number of steps the steppermotor divides one round into\n");
-    //fprintf(f, "STEPSPERROUND=%d\n",  stepsPerRound);
-    //fprintf(f, "MOTORSTEPCOMP=%d\n",  spec->m_scanner.motor[0].motorStepsComp);
     fprintf(f, "%% If Skipmotor=1 then the scanner will not be used. ONLY FOR TESTING PURPOSES\n");
     fprintf(f, "SKIPMOTOR=0\n");
     if (spec->m_scanner.coneAngle == 90.0)

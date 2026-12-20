@@ -142,15 +142,7 @@ BOOL CNovacMasterProgramApp::InitInstance()
 
     // Get the resolution of the screen
 
-    //m_pMainWnd->ShowWindow(SW_SHOWMAXIMIZED);
-    // if(cx <= 1024){
     m_pMainWnd->ShowWindow(SW_SHOWMAXIMIZED);
-    // }else{
-    //  int width = 1050;
-    //  int height = 750;
-    //  m_pMainWnd->ShowWindow(SW_SHOWNORMAL);
-    //  m_pMainWnd->MoveWindow((cx-width)/2, (cy-height)/2, width, height);
-    // }
 
     // Initialize resources used by libCurl
     [[maybe_unused]] CURLcode returnCode = curl_global_init(CURL_GLOBAL_ALL);

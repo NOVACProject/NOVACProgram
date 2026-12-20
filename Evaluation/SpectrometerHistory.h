@@ -148,7 +148,6 @@ private:
     {
         novac::CDateTime startTime; // <-- the start-time of the scan (usually GMT)
         novac::CDateTime arrived;   // <-- the time when the scan-info arrived (local PC-time)
-        double instrumentFwhm = 0.0;
         std::vector<double> pixelToWavelengthPolynomial;
     };
 

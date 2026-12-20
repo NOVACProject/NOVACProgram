@@ -61,7 +61,6 @@ protected:
         CString fileName;     // <-- the filename of the evaluation log
         int volcanoIndex; // <-- the volcano index tells us which volcano this measurement comes from
         novac::CDateTime arrived;      // <-- the (local PC) time when this thread found out about the file
-        long matched;      // <-- how many evaluation-files that this file has been matched with already
     };
 
     /** A list containing all the evaluation-log files that we know about.

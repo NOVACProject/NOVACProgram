@@ -95,12 +95,6 @@ private:
     /** The specie for which the flux should be calculated. E.g. "SO2" */
     std::string m_fluxSpecie;
 
-    /** Defining which of the result logs is the evaluation log */
-    const static int EVALUATION_LOG = 0;
-
-    /** Defining which of the result logs is the flux log */
-    const static int FLUX_LOG = 1;
-
     /** A common-object, for doing common tasks. */
     Common m_common;
 
