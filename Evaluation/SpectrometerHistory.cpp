@@ -23,10 +23,6 @@ CSpectrometerHistory::CSpectrometerHistory(void)
 
 CSpectrometerHistory::~CSpectrometerHistory(void)
 {
-    //if(m_scanInfo.GetCount() > 0)
-    // m_scanInfo.RemoveAll();
-    //if(m_windMeasurementTimes.GetCount() > 0)
-    // m_windMeasurementTimes.RemoveAll();
 }
 
 void CSpectrometerHistory::AppendScanResult(const CScanResult& result, const std::string& specie)

@@ -244,7 +244,6 @@ RETURN_CODE CSerialControllerWithTx::Resync()
 //download file from remote PC
 RETURN_CODE CSerialControllerWithTx::GetFile(char* fileName, CString filePath, char diskName)
 {
-    //  #define maxchunk 8192
     unsigned long maxchunk;
     if (m_electronicsBox == BOX_MOXA)
     {
@@ -390,12 +389,6 @@ RETURN_CODE CSerialControllerWithTx::GetFile(char* fileName, CString filePath, c
             retries++;
             if (retries == 5)
             {
-                /*if(Resync()== SUCCESS)
-                {
-                    SetName(fullfileName);
-                    retries=0;
-                }
-                else*/
                       //get out of loop 2007.5.14
 
                 m_linkStatistics.AppendFailedDownload();
@@ -587,14 +580,12 @@ int CSerialControllerWithTx::ParseMode(CString string)
     for (int i = 0; i < 3; i++)
     {
         result[i] = string.Find(mode[i]);
-        //printf("i=%d,result[i]=%d\n",i,result[i]);
         if (result[i] >= 0)
         {
             modeIndex = i + 1;
             break;
         }
     }
-    //  printf("mode= %d\n,1-user,2-both,3-shell\n",modeIndex);
     return modeIndex;
 }
 bool CSerialControllerWithTx::Start()
@@ -882,11 +873,8 @@ bool CSerialControllerWithTx::GoToSleep()
             msg = TEXT("Can not stop kongo.");
             ShowMessage(msg, m_connectionID);
             break; // Changed 2007.11.13. To make sure that the program always downloads the old spectra
-            //CloseSerialPort();
-            //return true;  //to get all sleep later. 2007.5.23
         }
     } while (CheckKongoExit() != 1);
-    //CloseSerialPort();
     msg.Format("Have stopped Kongo. Will wake up at %02d:%02d:%02d", wakeupT.hour, wakeupT.minute, wakeupT.second);
     ShowMessage(msg, m_connectionID);
     pView->PostMessage(WM_SCANNER_SLEEP, (WPARAM) & (m_spectrometerSerialNumber), 0);
@@ -1765,13 +1753,6 @@ bool CSerialControllerWithTx::GetFileListText(CString& textA, CString& textB)
     int len = 0;
     int loop = 0;
 
-    //char buffer[SMALLBUFFER];
-    //long cycleNumber =0 ;
-    //long validIndex = 0;
-    // time_t startTime,stopTime;
-    //if(!InitCommunication(diskName))
-    //  return false;
-    //
     Bye();
 
     SwitchToDisk('B');
@@ -1779,7 +1760,6 @@ bool CSerialControllerWithTx::GetFileListText(CString& textA, CString& textB)
 
     GoTo_TopDataDir();
     SendCommand("dir");
-    // time(&startTime);
 
     do
     {
@@ -1799,21 +1779,6 @@ bool CSerialControllerWithTx::GetFileListText(CString& textA, CString& textB)
     } while (strstr(recBuf, "bytes free") == NULL);
     textB.Format("%s", recBuf);
 
-    //do
-    //{
-    //  memset(buffer,0,SMALLBUFFER);
-    //  validIndex = GetSerialData(buffer,SMALLBUFFER,1000);
-    //  buffer[validIndex] = 0;
-    //  textB.AppendFormat("%s",buffer);
-    //  cycleNumber++;
-    //  time(&stopTime);
-    //  if(stopTime - startTime > 7)
-    //  {
-    //      return false;
-    //  }
-    //
-    //}while(textB.Find("files use") == -1);
-
     if (m_electronicsBox == BOX_MOXA)
     {
         return true; // On the Axis system, there's no A-disk to check...
@@ -1827,7 +1792,6 @@ bool CSerialControllerWithTx::GetFileListText(CString& textA, CString& textB)
     FlushSerialPort(100);
     InitCommandLine();
     SendCommand("dir");
-    // time(&startTime);
     do
     {
         len = GetSerialData(smallBuf, 1024, m_timeout / 5);
@@ -1846,19 +1810,6 @@ bool CSerialControllerWithTx::GetFileListText(CString& textA, CString& textB)
     } while (strstr(recBuf, "bytes free") == NULL);
     textA.Format("%s", recBuf);
 
-    //do
-    //{
-    //  memset(buffer,0,SMALLBUFFER);
-    //  validIndex = GetSerialData(buffer,SMALLBUFFER,1000);
-    //  buffer[validIndex] = 0;
-    //  textA.AppendFormat("%s",buffer);
-    //  time(&stopTime);
-    //  if(stopTime - startTime > 7)
-    //  {
-    //      return false;
-    //  }
-    //
-    //}while(textA.Find("files use") == -1);
     return true;
 }
 

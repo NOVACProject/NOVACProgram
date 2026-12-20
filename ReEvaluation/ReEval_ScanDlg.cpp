@@ -171,20 +171,6 @@ int CReEval_ScanDlg::TryReadSpectrum()
     }
     else
     {
-        //CSpectrumInfo &info = m_spectrum.m_info;
-        //CString dateStr, startTimeStr, stopTimeStr, expTimeStr, numSpecStr;
-        //dateStr.Format("Date: %04d.%02d.%02d", info.m_date[0], info.m_date[1], info.m_date[2]);
-        //startTimeStr.Format("Start Time: %02d:%02d:%02d", info.m_startTime.hr, info.m_startTime.m, info.m_startTime.sec);
-        //stopTimeStr.Format("Stop Time:  %02d:%02d:%02d", info.m_stopTime.hr, info.m_stopTime.m, info.m_stopTime.sec);
-        //expTimeStr.Format("Exposure Time: %d [ms]", info.m_exposureTime);
-        //numSpecStr.Format("# Spectra: %d", info.m_numSpec);
-
-        //SetDlgItemText(IDC_LBL_DATE, dateStr);
-        //SetDlgItemText(IDC_LBL_STARTTIME, startTimeStr);
-        //SetDlgItemText(IDC_LBL_STOPTIME, stopTimeStr);
-        //SetDlgItemText(IDC_LBL_EXPTIME, expTimeStr);
-        //SetDlgItemText(IDC_LBL_SPECNUM, numSpecStr);
-
         return 0;
     }
 }

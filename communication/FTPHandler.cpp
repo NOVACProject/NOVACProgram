@@ -721,10 +721,7 @@ void CFTPHandler::GotoSleep()
 
 void CFTPHandler::WakeUp()
 {
-    if (!DeleteRemoteFile(m_commandFileName))
-    {
-        //  ShowMessage("Remote File command.txt could not be removed");
-    }
+    DeleteRemoteFile(m_commandFileName);
     bool success = SendCommand("poweron\nresume");
 
     // If we failed to upload the command-file then try again, at most 5 times

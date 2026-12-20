@@ -443,7 +443,6 @@ void CView_Scanner::DrawColumn()
         m_lastScanPlot.SetCircleColor(RGB(255, 255, 0));
         m_lastScanPlot.DrawCircles(angle, fitSat, dataLength, CGraphCtrl::PLOT_SECOND_AXIS);
 
-        // Draw the plume-centre position (if known);
         if (plumeCentre > -200)
         {
             m_lastScanPlot.DrawLine(Graph::VERTICAL, plumeCentre, RGB(255, 255, 0), Graph::STYLE_DASHED);

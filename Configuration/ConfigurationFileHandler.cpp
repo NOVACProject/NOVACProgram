@@ -934,7 +934,6 @@ int CConfigurationFileHandler::Parse_Communication()
 
         if (Equals(szToken, "IP"))
         {
-            // Parse_IPNumber(TEXT("/IP"), curComm->ftpIP[0], curComm->ftpIP[1], curComm->ftpIP[2], curComm->ftpIP[3]);
             Parse_StringItem(TEXT("/IP"), curComm->ftpHostName); // Parsing the old 'IP' configuration makes sure that the transit from using IP to using host-names is smooth
             continue;
         }

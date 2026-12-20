@@ -2,7 +2,6 @@
 //
 
 #include "stdafx.h"
-//#include "Dialogs/FileTransferDlg.h"
 #include "FileTreeCtrl.h"
 #include "NovacMasterProgram.h"
 #include "Common/Common.h"
@@ -34,33 +33,6 @@ END_MESSAGE_MAP()
 //{
 //  NM_TREEVIEW* pNMTreeView = (NM_TREEVIEW*)pNMHDR;
 //  // TODO: Add your control notification handler code here
-//
-//  // find out what item is getting expanded, and send that to Expand(hItem, TVE_EXPAND)
-//  if (pNMTreeView->hdr.code == TVN_ITEMEXPANDING)
-//  {
-//      HTREEITEM hIT = pNMTreeView->itemNew.hItem;
-//      CString cstr, strPath;
-//
-//      // build up the path to htreeitem
-//      strPath = GetItemText(hIT);
-//
-//      while (hIT != GetRootItem())
-//      {
-//          hIT = GetParentItem(hIT);
-//
-//          if (hIT == GetRootItem())
-//              cstr.Format(_T("/%s"), (LPCTSTR)strPath);
-//          else
-//              cstr.Format(_T("%s/%s"), (LPCTSTR)GetItemText(hIT), (LPCTSTR)strPath);
-//
-//          strPath = cstr;
-//      }
-//
-//      // use that dir to call ExploreDir
-////        ExploreDir(strPath, pNMTreeView->itemNew.hItem);
-//  }
-//  *pResult = 0;
-//}
 
 void CFileTreeCtrl::OnLButtonDown(UINT nFlags, CPoint point)
 {

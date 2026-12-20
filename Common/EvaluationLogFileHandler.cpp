@@ -1338,10 +1338,6 @@ RETURN_CODE CEvaluationLogFileHandler::WriteEvaluationLog(const CString fileName
         string.AppendFormat("\twindspeedsource=%s\n", (LPCSTR)wsSrc);
         string.AppendFormat("\twinddirectionsource=%s\n", (LPCSTR)wdSrc);
         string.AppendFormat("\tplumeheightsource=%s\n", (LPCSTR)phSrc);
-        //if(fabs(spectrometer.m_scanner.compass) > 360.0)
-        //  string.AppendFormat("\tcompasssource=compassreading\n");
-        //else
-        //  string.AppendFormat("\tcompasssource=user\n");
         string.AppendFormat("</fluxinfo>\n");
         fprintf(f, string);
 

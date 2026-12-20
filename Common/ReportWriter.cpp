@@ -58,7 +58,6 @@ void CReportWriter::SetTimer()
             lastSleep = sleepTime;
         }
     }
-    //  lastSleep = lastSleep + 7200; // make the time 2 hours after the last sleeping time
     lastSleep = lastSleep + 60; // make the time 1 minute after the last sleeping time
 
     // Get the current time
@@ -108,7 +107,6 @@ void CReportWriter::OnTimer(WPARAM nIDEvent, LPARAM lp)
 void CReportWriter::WriteReport(CEvaluatedDataStorage* evalDataStorage, CCommunicationDataStorage* commDataStorage)
 {
     CString reportFileName, dateStr, fluxUnitStr, style;
-    //  CString imageDirectory, imageFileName_temp, imageFileName_linkSpeed, imageFileName_battery, imageFileName_flux;
     long numDataPoints, numGoodDataPoints;
 
     // Check that we have something to write
@@ -131,13 +129,6 @@ void CReportWriter::WriteReport(CEvaluatedDataStorage* evalDataStorage, CCommuni
     // The name of the report-file
     Common::GetDateText(dateStr);
     reportFileName.Format("%s\\Output\\%s\\DailyReport_%s.html", (LPCSTR)g_settings.outputDirectory, (LPCSTR)dateStr, (LPCSTR)dateStr);
-
-    //// The names of the images
-    //imageDirectory.Format("%sOutput\\%s\\", g_settings.outputDirectory, dateStr);
-    //imageFileName_flux.Format("FluxHist_%s.png",              dateStr);
-    //imageFileName_temp.Format("TempHist_%s.png",              dateStr);
-    //imageFileName_linkSpeed.Format("LinkSHist_%s.png",    dateStr);
-    //imageFileName_battery.Format("BatteryHist_%s.png",    dateStr);
 
     // Open the file
     FILE* f = fopen(reportFileName, "w");
@@ -195,7 +186,6 @@ void CReportWriter::WriteReport(CEvaluatedDataStorage* evalDataStorage, CCommuni
         fprintf(f, "<tr><th>Number of bad scans</th><td%s>%ld</td><td></td><td></td></tr>\r\n", (LPCSTR)style, numDataPoints - numGoodDataPoints);
 
         fprintf(f, "<tbody>\r\n");
-        //      fprintf(f, "<tr><th>Average Flux</th><td>%.1lf</td><td>%s</td><td><img src=\"%s\"></td></tr>\r\n", Average(dataBuffer, numGoodDataPoints), fluxUnitStr, imageFileName_flux);
         fprintf(f, "<tr><th>Average Flux</th><td>%.1lf</td><td>%s</td><td></tr>\r\n", Average(dataBuffer, numGoodDataPoints), (LPCSTR)fluxUnitStr);
         fprintf(f, "<tr><th>Std Flux</th><td>%.1lf</td><td>%s</td><td></td></tr>\r\n", Std(dataBuffer, numGoodDataPoints), (LPCSTR)fluxUnitStr);
         fprintf(f, "<tr><th>Max Flux</th><td>%.1lf</td><td>%s</td><td></td></tr>\r\n", Max(dataBuffer, numGoodDataPoints), (LPCSTR)fluxUnitStr);
@@ -223,10 +213,6 @@ void CReportWriter::WriteReport(CEvaluatedDataStorage* evalDataStorage, CCommuni
 
         fprintf(f, "</table>\r\n</p>");
 
-        // Generate the histogram...
-///     WriteDataHistogram(dataBuffer, numDataPoints, numDataPoints/10, imageDirectory, imageFileName_temp);
-//      fprintf(f, "<img src=\"%s\">\r\n",  imageFileName_temp);
-
         // Get the temperature data
         numDataPoints = evalDataStorage->GetBatteryVoltageData(serial, timeBuffer, dataBuffer, BUF_SIZE);
 
@@ -243,10 +229,6 @@ void CReportWriter::WriteReport(CEvaluatedDataStorage* evalDataStorage, CCommuni
         fprintf(f, "<tr><th>Min Voltage</th><td>%.1lf</td><td> V</td></tr>\r\n", Min(dataBuffer, numDataPoints));
 
         fprintf(f, "</table>\r\n</p>");
-
-        // Generate the histogram...
-        //WriteDataHistogram(dataBuffer, numDataPoints, numDataPoints/10, imageDirectory, imageFileName_battery);
-        //fprintf(f, "<img src=\"%s\">\r\n",  imageFileName_battery);
 
         // Get the link-speed data
         numDataPoints = commDataStorage->GetLinkSpeedData(serial, timeBuffer, dataBuffer, BUF_SIZE);
@@ -265,9 +247,6 @@ void CReportWriter::WriteReport(CEvaluatedDataStorage* evalDataStorage, CCommuni
 
         fprintf(f, "</table>\r\n</p>");
 
-        // Generate the histogram...
-        //WriteDataHistogram(dataBuffer, numDataPoints, numDataPoints/10, imageDirectory, imageFileName_linkSpeed);
-        //fprintf(f, "<img src=\"%s\">\r\n",  imageFileName_linkSpeed);
     }
 
     // Finally, write the link speed to the FTP-server
@@ -363,4 +342,3 @@ long CReportWriter::RemoveBadFluxData(double* timeBuffer, double* dataBuffer, in
     // Return the number of data points in the buffers now
     return nGoodFluxes;
 }
-

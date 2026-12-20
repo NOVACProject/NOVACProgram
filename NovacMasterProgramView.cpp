@@ -492,9 +492,7 @@ CNovacMasterProgramDoc* CNovacMasterProgramView::GetDocument() const // non-debu
 // updates the status bar
 LRESULT CNovacMasterProgramView::OnShowStatus(WPARAM wParam, LPARAM lParam)
 {
-    // CString str = "status";
     CString* msg;
-    //msg   = &str;
     msg = (CString*)wParam;
 
     CMainFrame* pFrame = (CMainFrame*)AfxGetApp()->m_pMainWnd;
@@ -1477,12 +1475,6 @@ void CNovacMasterProgramView::OnChangeUnitOfColumnToPPMM()
             page->DrawColumn();
         }
     }
-    //for (int i = 0; i < m_colHistoryPages.GetCount(); ++i) {
-    //    ColumnHistoryDlg *page = (ColumnHistoryDlg *)m_colHistoryPages[i];
-    //    if (page->m_hWnd != NULL) {
-    //        page->RedrawAll();
-    //    }
-    //}
 }
 
 void CNovacMasterProgramView::OnChangeUnitOfColumnToMolecCm2()
@@ -1499,12 +1491,6 @@ void CNovacMasterProgramView::OnChangeUnitOfColumnToMolecCm2()
         }
     }
 
-    //for (int i = 0; i < m_colHistoryPages.GetCount(); ++i) {
-    //    ColumnHistoryDlg *page = (ColumnHistoryDlg *)m_colHistoryPages[i];
-    //    if (page->m_hWnd != NULL) {
-    //        page->RedrawAll();
-    //    }
-    //}
 }
 
 void CNovacMasterProgramView::OnUpdateChangeUnitOfColumnToPPMM(CCmdUI* pCmdUI)
@@ -1518,12 +1504,6 @@ void CNovacMasterProgramView::OnUpdateChangeUnitOfColumnToPPMM(CCmdUI* pCmdUI)
         pCmdUI->SetCheck(0);
     }
 
-    //for (int i = 0; i < m_fluxHistoryPages.GetCount(); ++i) {
-    //  FluxHistoryDlg *page = (FluxHistoryDlg *)m_fluxHistoryPages[i];
-    //  if (page->m_hWnd != NULL) {
-    //      page->RedrawAll();
-    //  }
-    //}
 }
 
 void CNovacMasterProgramView::OnUpdateChangeUnitOfColumnToMolecCm2(CCmdUI* pCmdUI)
@@ -1537,12 +1517,6 @@ void CNovacMasterProgramView::OnUpdateChangeUnitOfColumnToMolecCm2(CCmdUI* pCmdU
         pCmdUI->SetCheck(0);
     }
 
-    //for (int i = 0; i < m_fluxHistoryPages.GetCount(); ++i) {
-    //  FluxHistoryDlg *page = (FluxHistoryDlg *)m_fluxHistoryPages[i];
-    //  if (page->m_hWnd != NULL) {
-    //      page->RedrawAll();
-    //  }
-    //}
 }
 
 void CNovacMasterProgramView::ScanStatusLogFile()

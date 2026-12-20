@@ -121,19 +121,6 @@ void CEvaluationConfigurationDlg::InitToolTips()
 
 BOOL CEvaluationConfigurationDlg::OnKillActive()
 {
-    //if((currentSpec >= 0) && (currentSpec < MAX_NUMBER_OF_SCANNING_INSTRUMENTS)){
-    //  CConfigurationSetting::SpectrometerSetting *spec = &m_configuration->scanner[currentScanner].spec[currentSpec];
-    //
-    //  // Check if there's any references defined
-    //  long numberOfReferences = spec->channel[m_channel].fitWindow.nRef;
-    //  if(numberOfReferences <= 0){
-    //    CString msg;
-    //    msg.Format("There are no references defined for %s. The program will not run properly without one defined. Please add at least one reference file", spec->serialNumber);
-    //    MessageBox(msg, "Error", MB_OK);
-    //    return 0;
-    //  }
-    //}
-
     return CSystemConfigurationPage::OnKillActive();
 }
 

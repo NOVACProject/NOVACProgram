@@ -93,28 +93,10 @@ BOOL CScannerConfiguration::OnInitDialog()
     m_pageWind.m_parent = NULL;
     m_pageWind.m_pPSP->dwFlags |= PSP_PREMATURE;
 
-    // the advanced V-II configuration
-    //m_pageVII.Construct(IDD_CONFIGURE_VII_ADVANCED);
-    //m_pageVII.m_configuration = m_configuration;
-    //m_pageVII.m_scannerTree = &m_scannerTree;
-    //m_pageVII.m_parent = NULL;
-    //m_pageVII.m_pPSP->dwFlags |= PSP_PREMATURE;
-
     // the communication configuration
     m_pageCommunication.Construct(IDD_CONFIGURE_COM_PORT);
     m_pageCommunication.m_configuration = m_configuration;
     m_pageCommunication.m_scannerTree = &m_scannerTree;
-
-    // the dark configuration
-    //m_pageDark.Construct(IDD_CONFIGURE_DARK);
-    //m_pageDark.m_configuration = m_configuration;
-    //m_pageDark.m_scannerTree = &m_scannerTree;
-
-    // the remote configuration
-    //m_pageRemote.Construct(IDD_CONFIGURATION_REMOTE);
-    //m_pageRemote.m_configuration = m_configuration;
-    //m_pageRemote.m_scannerTree = &m_scannerTree;
-    //m_pageRemote.m_pPSP->dwFlags |= PSP_PREMATURE;
 
     // instrument calibration
     m_pageCalibration.Construct(IDD_CONFIGURE_CALIBRATION);
@@ -129,7 +111,6 @@ BOOL CScannerConfiguration::OnInitDialog()
         m_sheet.AddPage(&m_pageEvaluation[k]);
     }
     m_sheet.AddPage(&m_pageWind);
-    //m_sheet.AddPage(&m_pageVII);
     m_sheet.AddPage(&m_pageCommunication);
     m_sheet.AddPage(&m_pageCalibration);
 
@@ -239,12 +220,6 @@ void CScannerConfiguration::OnChangeScanner()
         }
     }
 
-    // Show or not to show the Version2 page
-    //if (m_showVIIPage) {
-    //  m_sheet.RemovePage(&m_pageVII);
-    //  m_showVIIPage = false;
-    //}
-
     // show or not to show the windpage
     if (nChannels <= 1 && m_showWindPage)
     {
@@ -279,13 +254,10 @@ void CScannerConfiguration::OnChangeScanner()
             m_pageEvaluation[k].OnChangeScanner();
         }
     }
-    //if(m_showVIIPage)
-    //  m_pageVII.OnChangeScanner();
     if (m_showWindPage)
     {
         m_pageWind.OnChangeScanner();
     }
-    //m_pageRemote.OnChangeScanner();
 }
 
 /** Called when the user has clicked the button 'Add Scanner' */

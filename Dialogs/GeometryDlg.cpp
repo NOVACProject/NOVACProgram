@@ -81,8 +81,6 @@ BEGIN_MESSAGE_MAP(CGeometryDlg, CDialog)
 
     // Showing the next, or the previous scan.
     ON_NOTIFY(UDN_DELTAPOS, IDC_SCAN_SPIN, OnChangeSelectedScan)
-    //ON_COMMAND(ID_VIEW_PREVIOUSSCAN,              OnShowPreviousScan)
-    //ON_COMMAND(ID_VIEW_NEXTSCAN,                      OnShowNextScan)
 
     // Changing the selected scanner
     ON_LBN_SELCHANGE(IDC_SCANNER_LIST, OnChangeScanner)
@@ -925,8 +923,6 @@ void CGeometryDlg::InitLegend()
 
     // Show the compass direction
     m_compass[m_curScanner] = m_evalLogReader[m_curScanner]->m_specInfo.m_compass;
-    //compassLabel.Format("%.1f", m_evalLogReader[m_curScanner]->m_specInfo.m_compass);
-    //SetDlgItemText(IDC_EDIT_COMPASS, compassLabel);
 
     // Update the start-time label on the screen
     const CDateTime* startTime = m_evalLogReader[m_curScanner]->m_scan[m_curScan[m_curScanner]].GetStartTime(0);
@@ -1242,7 +1238,6 @@ void Dialogs::CGeometryDlg::OnMenu_CalculateGeometries()
 
                         // 2. Calculate the Wind-direction
                         CalculateWindDirection(it, scanNumber1);
-                        //CalculateWindDirection(it2, scanNumber2);
 
                         // 3. Output the results
                         fprintf(f, "%s\t%s\t%s\t", (LPCSTR)volcanoName, (LPCSTR)serial1, (LPCSTR)serial2);

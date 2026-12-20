@@ -227,7 +227,6 @@ int CScanResult::CalculateFlux(const std::string& specie, const CWindField& wind
     double gasFactor = Common::GetGasFactor(CString(specie.c_str()));
     if (gasFactor == -1)
     {
-        // spec.m_logFileHandler.WriteErrorMessage(TEXT("No GasFactor defined for: " + specie));
         return 1;
     }
 

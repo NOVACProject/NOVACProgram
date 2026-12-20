@@ -183,10 +183,6 @@ void UploadToNOVACServer(const CString& fileName, int volcanoIndex, bool deleteF
     options->volcanoIndex = volcanoIndex;
     options->deleteFile = deleteFile;
 
-    // Tell the world about our mission
-    //message.Format("Will try to upload %s to NOVAC FTP-Server", (LPCSTR)fileName);
-    //ShowMessage(message);
-
     // Tell the uploading thread to upload this file
     g_ftp->PostThreadMessage(WM_UPLOAD_NEW_FILE, (WPARAM)fileNameBuffer, (LPARAM)options);
 
@@ -1349,14 +1345,12 @@ void Common::HorizontalCoordinates(double lat, double H, double dec, double& ele
     elev = elev_rad * RADTODEGREE;
     azim = azim_rad * RADTODEGREE;
 
-    //printf("\n\nHORIZONTAL COORDINATES:\nAZIMUTH (from South to West)=%f\nELEVATION=%f\n\n",*pazim,*pelev);
 }
 
 /** Returns the hour angle given the longitude and equation of time. */
 double Common::GetHourAngle(double hr, double lon, double EqT)
 {
     double H = 15.0 * (hr + lon / 15 + EqT - 12);
-    //    printf("HOUR ANGLE (from noon,increasing with time): %f\n",H);
     return (H);
 }
 

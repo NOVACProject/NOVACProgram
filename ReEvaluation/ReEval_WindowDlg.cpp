@@ -176,7 +176,6 @@ void CReEval_WindowDlg::OnChangeFitWindow()
 
     // update the solar spec and controls
     m_fraunhoferReferenceName = m_reeval.m_window[curWindow].fraunhoferRef.m_path.c_str();
-    //SetDlgItemText(IDC_EDIT_SOLARSPECTRUMPATH, );
     if (m_reeval.m_window[curWindow].fraunhoferRef.m_path != "")
     {
         m_checkFindOptimalShift.EnableWindow(FALSE);

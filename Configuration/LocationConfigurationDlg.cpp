@@ -137,16 +137,10 @@ BOOL CLocationConfigurationDlg::OnInitDialog()
     m_comboElectronics.AddString("Moxa"); // Moxa
     m_comboElectronics.AddString("Axiomtek"); // Axiomtek
 
-    //m_plotColumn = 0;
-
     UpdateData(FALSE);
 
     // setup the tool tips
     InitToolTips();
-
-    // Setup the label.
-    //str.Format("* The serial number is used to identify spectra\n\n* Data from connected scanners will only be evaluated if the serial-number is configured\n");
-    //SetDlgItemText(IDC_LABEL_MESSAGE, str);
 
     return TRUE;  // return TRUE unless you set the focus to a control
     // EXCEPTION: OCX Property Pages should return FALSE

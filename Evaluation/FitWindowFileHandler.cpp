@@ -205,10 +205,6 @@ RETURN_CODE CFitWindowFileHandler::Parse_FitWindow(novac::CFitWindow& window)
             window.fraunhoferRef.m_specieName = "SolarSpec";
             continue;
         }
-        //if(Equals(szToken, "nRef")){
-        //  Parse_IntItem(TEXT("/nRef"), window.nRef);
-    //      continue;
-    //  }
 
         if (Equals(szToken, "ref", 3))
         {
@@ -351,7 +347,6 @@ RETURN_CODE CFitWindowFileHandler::WriteFitWindow(const novac::CFitWindow& windo
     fprintf(f, "%s<specLength>%d</specLength>\n", (LPCSTR)indent, window.specLength);
 
     fprintf(f, "%s<fOptShift>%d</fOptShift>\n", (LPCSTR)indent, window.findOptimalShift);
-    // WAS: fprintf(f, "%s<UV>%d</UV>\n", (LPCSTR)indent, window);
 
     fprintf(f, "%s<offsetFrom>%d</offsetFrom>\n", (LPCSTR)indent, window.offsetRemovalRange.from);
     fprintf(f, "%s<offsetTo>%d</offsetTo>\n", (LPCSTR)indent, window.offsetRemovalRange.to);
