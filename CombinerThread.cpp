@@ -61,7 +61,6 @@ void CCombinerThread::InsertIntoList(const CString& evalLog, int volcanoIndex)
     newLog.arrived.SetToNow();
     newLog.fileName.Format(evalLog);
     newLog.volcanoIndex = volcanoIndex;
-    newLog.matched = 0;
 
     // 2. Insert the scan-result
     m_evalLogs.AddHead(newLog);

@@ -122,20 +122,11 @@ public:
     /** Creation override */
     virtual BOOL Create(DWORD dwStyle, const RECT& rect, CWnd* pParentWnd, UINT nID = NULL);
 
-    /** Sets the margin space around the graph */
-    void SetMarginSpace(double margin)
-    {
-        m_axisOptions.first.margin = margin;
-    }
-
     /** Sets the unit label of the X-axis */
     void SetXUnits(CString string);
 
     /** Turns the showing of the X-units and scale off */
     void HideXScale() { this->m_axisOptions.drawXUnits = false; }
-
-    /** Turns the showing of the X-units and scale on */
-    void ShowXScale() { this->m_axisOptions.drawXUnits = true; }
 
     /** Sets the unit label of the Y-axis */
     void SetYUnits(CString string);
@@ -143,43 +134,12 @@ public:
     /** Sets and enables the unit for the second Y-axis, to the right */
     void SetSecondYUnit(CString string);
 
-    /** Sets the width of the fonts used. Use FW_REGULAR, FW_NORMAL or FW_BOLD. */
-    void SetFontWidth(int width)
-    {
-        m_axisOptions.axisFont.width = width;
-        m_axisOptions.unitFont.width = width;
-        InvalidateCtrl();
-    }
-
     /** Sets the height of the fonts used. */
     void SetFontHeight(int height)
     {
         m_axisOptions.axisFont.height = height;
         m_axisOptions.unitFont.height = height;
         InvalidateCtrl();
-    }
-
-    /** Returns the maximum value of the X-axis */
-    double GetXMax(int dim = 0) const
-    {
-        return (dim == 0) ? m_axisOptions.first.right : m_axisOptions.second.right;
-    }
-
-    /** Returns the minimum value of the X-axis */
-    double GetXMin(int dim = 0) const
-    {
-        return (dim == 0) ? m_axisOptions.first.left : m_axisOptions.second.left;
-    }
-    /** Returns the maximum value of the Y-axis */
-    double GetYMax(int dim = 0) const
-    {
-        return (dim == 0) ? m_axisOptions.first.top : m_axisOptions.second.top;
-    }
-
-    /** Returns the minimum value of the Y-axis */
-    double GetYMin(int dim = 0) const
-    {
-        return (dim == 0) ? m_axisOptions.first.bottom : m_axisOptions.second.bottom;
     }
 
     /** Sets the number format for the X-axis */
@@ -339,26 +299,8 @@ public:
         this->m_gridOptions.X().active = enable;
     }
 
-    /** Enables/disables the grid lines on the Y-axis */
-    void EnableGridLinesY(bool enable = true)
-    {
-        this->m_gridOptions.Y().active = enable;
-    }
-
-    /** Sets the scaling of the x- and y-axes so that the range covered by both axes is the same */
-    inline void SetAxisEqual()
-    {
-        m_axisOptions.first.equal = true;
-    }
-
     /** Sets the range of both the X and Y-axes*/
     void SetRange(double dLeft, double dRight, int nXDecimal, double dLower, double dUpper, int nYDecimal);
-
-    /** Sets the minimum range of the X-axis */
-    void SetMinimumRangeX(double width)
-    {
-        this->m_axisOptions.minimumRangeX = width;
-    }
 
     /** Sets the minimum range of the Y-axis */
     void SetMinimumRangeY(double height)

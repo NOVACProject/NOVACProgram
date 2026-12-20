@@ -1663,11 +1663,6 @@ int CConfigurationFileHandler::Parse_RealTimeSetup()
 {
     CConfigurationSetting::SetupChangeSetting* scs = &(curScanner->scSettings);
 
-    // the fact that there is a real-time setup-section
-    //  in the configuration file means that we should automatically
-    //  do real-time changes of the configuration-file
-    scs->automaticSetupChange = 1;
-
     // the actual reading loop
     while (szToken = NextToken())
     {

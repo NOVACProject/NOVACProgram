@@ -199,11 +199,6 @@ void CSpectrometerHistory::AppendInstrumentCalibration(const CDateTime& timeOfSc
     newInfo.arrived.SetToNow();
     newInfo.pixelToWavelengthPolynomial = calibration->pixelToWavelengthPolynomial;
 
-    if (calibration->instrumentLineShapeParameter != nullptr)
-    {
-        newInfo.instrumentFwhm = calibration->instrumentLineShapeParameter->Fwhm();
-    }
-
     m_instrumentCalibration.push_back(newInfo);
 
     std::sort(
@@ -668,4 +663,3 @@ double CSpectrometerHistory::GetColumnMax(int scansToAverage)
 
     return maxColumn;
 }
-

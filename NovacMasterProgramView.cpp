@@ -50,7 +50,6 @@
 #include "Dialogs/MergePakFilesDlg.h"
 #include "Dialogs/DataBrowserDlg.h"
 #include "Dialogs/PakFileInspector.h"
-#include "Dialogs/SummarizeFluxDataDlg.h"
 #include "Dialogs/SpectrometerCalibrationDlg.h"
 #include "Dialogs/ConfigurationDlg.h"
 #include "Dialogs/CRatioCalculationDlg.h"
@@ -130,7 +129,6 @@ BEGIN_MESSAGE_MAP(CNovacMasterProgramView, CFormView)
     ON_UPDATE_COMMAND_UI(ID_UNITOFFLUX_TON, OnUpdateChangeUnitOfFluxToTonDay)
     ON_UPDATE_COMMAND_UI(ID_UNITOFCOLUMNS_PPMM, OnUpdateChangeUnitOfColumnToPPMM)
     ON_UPDATE_COMMAND_UI(ID_UNITOFCOLUMNS_MOLEC_CM2, OnUpdateChangeUnitOfColumnToMolecCm2)
-    ON_UPDATE_COMMAND_UI(ID_ANALYSIS_SUMMARIZEFLUXDATA, OnUpdateMenuSummarizeFluxData)
     ON_UPDATE_COMMAND_UI(ID_CONTROL_MAKEWINDMEASUREMENT, OnUpdateMakeWindMeasurement)
     ON_UPDATE_COMMAND_UI(ID_CONTROL_MAKECOMPOSITIONMEASUREMENT, OnUpdateMakeCompositionMeasurement)
 
@@ -921,13 +919,6 @@ void CNovacMasterProgramView::OnUpdateMakeCompositionMeasurement(CCmdUI* pCmdUI)
     {
         pCmdUI->Enable(FALSE);
     }
-}
-
-void CNovacMasterProgramView::OnUpdateMenuSummarizeFluxData(CCmdUI* pCmdUI)
-{
-#ifndef _DEBUG
-    pCmdUI->Enable(FALSE);
-#endif
 }
 
 void CNovacMasterProgramView::OnMenuShowConfigurationDialog()

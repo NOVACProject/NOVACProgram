@@ -174,9 +174,6 @@
     <ClCompile Include="Common\CompositionMeasurement.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Configuration\DarkConfigurationDlg.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Dialogs\DataBrowserDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -261,13 +258,7 @@
     <ClCompile Include="StatusFileReader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Dialogs\SummarizeFluxDataDlg.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="UserSettings.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Configuration\VIIAdvancedConfigurationDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Common\Version.cpp">
@@ -812,9 +803,6 @@
     <ClInclude Include="Common\CompositionMeasurement.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Configuration\DarkConfigurationDlg.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Dialogs\DataBrowserDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -899,13 +887,7 @@
     <ClInclude Include="StatusFileReader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Dialogs\SummarizeFluxDataDlg.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="UserSettings.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Configuration\VIIAdvancedConfigurationDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Common\Version.h">

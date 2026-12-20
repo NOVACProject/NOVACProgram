@@ -73,9 +73,6 @@ private:
     /** A local copy of the residual of the last fit */
     double residual[MAX_SPECTRUM_LENGTH];
 
-    /** A local copy of the last fit result */
-    double fitResult[MAX_N_REFERENCES][MAX_SPECTRUM_LENGTH];
-
     /** A local copy of the last read spectrum */
     double spectrum[MAX_SPECTRUM_LENGTH];
 

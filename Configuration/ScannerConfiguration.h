@@ -2,10 +2,8 @@
 
 #include "ConfigureCOMPortDlg.h"
 #include "EvaluationConfigurationDlg.h"
-#include "DarkConfigurationDlg.h"
 #include "LocationConfigurationDlg.h"
 #include "WindConfigurationDlg.h"
-#include "VIIAdvancedConfigurationDlg.h"
 #include "ConfigurationTreeCtrl.h"
 #include "CCalibrationConfigurationDlg.h"
 #include <afxwin.h>

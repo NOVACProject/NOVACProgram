@@ -66,11 +66,9 @@ COScopeCtrl::COScopeCtrl()
     m_pbitmapOldGrid = NULL;
     m_pbitmapOldPlot = NULL;
 
-    cnt = 0; //counter for drawing rect
     rectWidth = 24;//(int)(1196/nSum);  //width of one rectangle
 
     axisFlag = 0;
-    digitsFlag = 0;
 }  // COScopeCtrl
 
 COScopeCtrl::~COScopeCtrl()
@@ -614,13 +612,6 @@ void COScopeCtrl::OnSize(UINT nType, int cx, int cy)
 } // OnSize
 
 
-void COScopeCtrl::Reset()
-{
-    // to clear the existing data (in the form of a bitmap)
-    // simply invalidate the entire control
-    InvalidateCtrl();
-}
-
 void COScopeCtrl::SetRange(double dLeft, double dRight, int nXDecimal, double dLower, double dUpper, int nYDecimal)
 {
     ASSERT(dUpper > dLower);
@@ -645,58 +636,6 @@ void COScopeCtrl::SetRange(double dLeft, double dRight, int nXDecimal, double dL
 void COScopeCtrl::CleanPlot()
 {
     InvalidateCtrl();
-}
-
-void COScopeCtrl::DrawRect(int nSum)
-{
-
-
-    CRect rect;
-    CString strTemp;
-
-    if (m_dcPlot.GetSafeHdc() != NULL)
-    {
-        m_dcPlot.BitBlt(m_rectPlot.left, m_rectPlot.top,
-            m_nPlotWidth, m_nPlotHeight, &m_dcPlot,
-            m_rectPlot.left, m_rectPlot.top,
-            SRCCOPY);
-
-        int topLeftx, topLefty, bottomRightx, bottomRighty;
-        topLeftx = m_rectPlot.left + (long)((m_xPosition - m_dLeftLimit) * m_dHorizonFactor);
-
-        topLefty = m_rectPlot.bottom - (long)((m_dCurrentPosition - m_dLowerLimit) * m_dVerticalFactor);
-        bottomRightx = topLeftx + rectWidth;
-        bottomRighty = m_rectPlot.bottom - (long)((-m_dLowerLimit) * m_dVerticalFactor); //when 0 is in the middle
-
-
-        rect = CRect(topLeftx, topLefty, bottomRightx, bottomRighty);
-
-        m_dcPlot.FillSolidRect(rect, m_crPlotColor);
-
-        m_dcPlot.SetTextColor(m_colors.grid);
-        m_dcPlot.SetBkMode(TRANSPARENT);
-
-        strTemp.Format("%.*lf", m_nYDecimals, m_dCurrentPosition);
-        m_dcPlot.TextOut(topLeftx, topLefty - 8, strTemp);
-
-
-        if (topLefty <= m_rectPlot.top)
-        {
-            m_dcPlot.FillRect(CRect(topLeftx, topLefty, m_rectPlot.right, m_rectPlot.top), &m_brushBack);
-        }
-        if (bottomRightx >= m_rectPlot.right)
-        {
-            m_dcPlot.FillRect(CRect(m_rectPlot.right, topLefty, bottomRightx, bottomRighty), &m_brushBack);
-        }
-        if (topLefty >= m_rectPlot.bottom)
-        {
-            m_dcPlot.FillRect(CRect(topLeftx, topLefty, bottomRightx, m_rectPlot.bottom), &m_brushBack);
-        }
-        if (topLeftx < m_rectPlot.left)
-        {
-            m_dcPlot.FillRect(CRect(topLeftx, topLefty, m_rectPlot.left, m_rectPlot.bottom), &m_brushBack);
-        }
-    }
 }
 
 //This is used when draw the plot of spectrum intensity

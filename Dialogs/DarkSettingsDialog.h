@@ -76,9 +76,6 @@ private:
         // ------------------ PRIVATE DATA --------------------------
         // ----------------------------------------------------------
 
-    /** True when all the things in the dialog have been initialized */
-    bool m_initialized;
-
     /** The option for how to get the dark spectrum */
     int m_darkSpecOption;
 

@@ -30,7 +30,6 @@ bool CFTPSocket::Login(const CString& ftpServerIP, const CString& userName, cons
     }
 
     sprintf_s(m_serverParam.m_serverIP, sizeof(m_serverParam.m_serverIP), "%s", (LPCSTR)ftpServerIP);
-    m_serverParam.m_serverPort = ftpPort;
     m_serverParam.userName = userName;
     m_serverParam.password = pwd;
 

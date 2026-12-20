@@ -30,11 +30,6 @@ BEGIN_MESSAGE_MAP(CFileTreeCtrl, CTreeCtrl)
 END_MESSAGE_MAP()
 
 
-// CFileTreeCtrl message handlers
-void CFileTreeCtrl::SetWnd(CWnd* pWnd)
-{
-    //m_Wnd = pWnd;
-}
 //void CFileTreeCtrl::OnItemexpanding(NMHDR* pNMHDR, LRESULT* pResult)
 //{
 //  NM_TREEVIEW* pNMTreeView = (NM_TREEVIEW*)pNMHDR;

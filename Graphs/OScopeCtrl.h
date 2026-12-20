@@ -57,9 +57,6 @@ public:
     /** ??? */
     void DrawPoint(double* yPositions, int pointSum, int beginX);
 
-    /** ??? */
-    void Reset();
-
     void DrawLine(int type, double value, COLORREF pColor, int lineType);
 
 // Overrides
@@ -70,9 +67,6 @@ public:
 
     /** */
     void DrawCircles(double* x, double* y, double verticalRange, int nSum);
-
-    /** */
-    void DrawRect(int nSum);
 
     /** */
     void CleanPlot();
@@ -98,8 +92,6 @@ public:
     double m_dCurrentPosition;   // current position , y position
     double m_dPreviousPosition;  // previous position
 
-    double m_xPosition; // x position
-
 // Generated message map functions
 protected:
     //{{AFX_MSG(COScopeCtrl)
@@ -109,9 +101,6 @@ protected:
     DECLARE_MESSAGE_MAP()
 
 private:
-    /** The number of digits that the scale should be printed with */
-    int digitsFlag;
-
     /** The unit of the right y-axis */
     CString m_strRightYUnit;
 
@@ -171,6 +160,5 @@ private:
     CBitmap m_bitmapGrid;
     CBitmap m_bitmapPlot;
 
-    long cnt;
 };
 }

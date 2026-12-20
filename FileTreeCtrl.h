@@ -21,7 +21,6 @@ public:
     //void OnItemexpanding(NMHDR* pNMHDR, LRESULT* pResult);
     afx_msg void OnLButtonDown(UINT nFlags, CPoint point);
     afx_msg void OnRButtonDown(UINT nFlags, CPoint point);
-    void SetWnd(CWnd* pWnd);
 
 public:
     //variables

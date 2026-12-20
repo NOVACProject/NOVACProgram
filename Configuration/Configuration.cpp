@@ -138,7 +138,7 @@ void CConfigurationSetting::SpectrometerSetting::Clear()
 }
 
 CConfigurationSetting::CFTPSetting::CFTPSetting()
-    : ftpStatus(0), ftpAddress(""), userName(""), password(""), protocol("SFTP"), port(22), ftpStartTime(0), ftpStopTime(86400)
+    : ftpAddress(""), userName(""), password(""), protocol("SFTP"), port(22), ftpStartTime(0), ftpStopTime(86400)
 {
 }
 
@@ -165,7 +165,6 @@ void CConfigurationSetting::WindSpeedMeasurementSetting::Clear()
 
 void CConfigurationSetting::SetupChangeSetting::Clear()
 {
-    automaticSetupChange = 0;
     useCalculatedPlumeParameters = 0;
     windDirectionTolerance = 20.0;
     mode = CHANGEMODE_FAST;

@@ -44,9 +44,7 @@ protected:
         int flux;    // <-- the calculated flux in kg/s
         int fluxOk;    // <-- the quality of the flux-value
         int windSpeed;   // <-- the wind-speed used
-        int windSpeedSrc;  // <-- the wind-speed source
         int windDirection;  // <-- the wind-direction used
-        int windDirectionSrc; //<-- the wind-direction source
         int windDataSrc;  // <-- the source of all the wind-data used (speed+direction)
         int plumeHeight;  // <-- the plume-height used
         int plumeHeightSrc;  // <-- the plume-height source

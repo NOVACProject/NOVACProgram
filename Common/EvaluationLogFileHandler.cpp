@@ -715,57 +715,6 @@ RETURN_CODE CEvaluationLogFileHandler::ReadEvaluationLog()
 }
 
 /** Makes a quick scan through the evaluation-log
-    to count the number of scans in it */
-long CEvaluationLogFileHandler::CountScansInFile()
-{
-    char expTimeStr[] = _T("exposuretime"); // this string only exists in the header line.
-    char szLine[8192];
-    long nScans = 0;
-
-    // If no evaluation log selected, quit
-    if (strlen(m_evaluationLog) <= 1)
-    {
-        return 0;
-    }
-
-    CSingleLock singleLock(&g_evalLogCritSect);
-    singleLock.Lock();
-    if (singleLock.IsLocked())
-    {
-
-        // Open the evaluation log
-        FILE* f = fopen(m_evaluationLog, "r");
-        if (NULL == f)
-        {
-            singleLock.Unlock();
-            return 0;
-        }
-
-        // Read the file, one line at a time
-        while (fgets(szLine, 8192, f))
-        {
-            // convert the string to all lower-case letters
-            for (unsigned int it = 0; it < strlen(szLine); ++it)
-            {
-                szLine[it] = tolower(szLine[it]);
-            }
-
-            // find the next start of a scan
-            if (NULL != strstr(szLine, expTimeStr))
-            {
-                ++nScans;
-            }
-        }
-
-        fclose(f);
-    }
-    singleLock.Unlock();
-
-    // Return the number of scans found in the file
-    return nScans;
-}
-
-/** Makes a quick scan through the evaluation-log
     to get the start-times of each scan.
     @return the number of scans in the file */
 long CEvaluationLogFileHandler::GetScanStartTimes(CArray<CDateTime*, CDateTime*>& array)

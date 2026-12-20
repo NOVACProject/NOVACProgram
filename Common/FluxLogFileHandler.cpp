@@ -505,9 +505,7 @@ void CFluxLogFileHandler::ResetColumns()
     m_col.flux = 3;  // <-- the calculated flux in kg/s
     m_col.fluxOk = -1;  // <-- the quality of the flux-data
     m_col.windSpeed = 4;  // <-- the wind-speed used
-    m_col.windSpeedSrc = -1;  // <-- the wind-speed source
     m_col.windDirection = 5;  // <-- the wind-direction used
-    m_col.windDirectionSrc = -1; // <-- the wind-direction source
     m_col.windDataSrc = -1;  // <-- the wind-data source
     m_col.plumeHeight = 8;  // <-- the plume-height used
     m_col.plumeHeightSrc = -1;  // <-- the plume-height source

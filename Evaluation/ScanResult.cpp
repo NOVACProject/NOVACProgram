@@ -743,18 +743,6 @@ double CScanResult::GetPitch() const
     return info.m_pitch;
 }
 
-/** Returns the name of the requested spectrum */
-std::string CScanResult::GetName(int index) const
-{
-    if (!IsValidSpectrumIndex(index))
-    {
-        return "";
-    }
-
-    const novac::CSpectrumInfo& info = m_specInfo.at(index);
-    return info.m_name;
-}
-
 /** Returns the serial-number of the spectrometer that collected this scan */
 std::string CScanResult::GetSerial() const
 {

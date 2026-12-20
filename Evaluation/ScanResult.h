@@ -123,9 +123,6 @@ public:
     /** returns the temperature of the system at the time of the measurement */
     double GetTemperature() const { return m_skySpecInfo.m_temperature; }
 
-    /** Returns the calculated wind-direction */
-    double GetCalculatedWindDirection() const { return m_windDirection; }
-
     /** Returns the calculated plume-centre position */
     double GetCalculatedPlumeCentre(int motor = 0) const { return m_plumeCentre[motor]; }
 
@@ -161,9 +158,6 @@ public:
 
     /** Returns the battery-voltage of the sky spectrum */
     float GetBatteryVoltage() const;
-
-    /** Returns the name of the requested spectrum */
-    std::string GetName(int index) const;
 
     /** Returns the serial-number of the spectrometer that collected this scan */
     std::string GetSerial() const;
@@ -201,11 +195,6 @@ public:
     /** returns the scan angle of evaluated spectrum number 'index'.
         @param index - the zero based index into the list of  evaluated spectra */
     float GetScanAngle(unsigned long index) const { return (IsValidSpectrumIndex(index)) ? m_specInfo[index].m_scanAngle : 0; }
-
-    /** returns the azimuth angle (the angle of the second motor) of
-            evaluated spectrum number 'index'.
-        @param index - the zero based index into the list of  evaluated spectra */
-    float GetScanAngle2(unsigned long index) const { return (IsValidSpectrumIndex(index)) ? m_specInfo[index].m_scanAngle2 : 0; }
 
     /** returns the time (UMT) when evaluated spectrum number 'index' was started.
         @param index - the zero based index into the list of evaluated spectra */
@@ -309,9 +298,6 @@ public:
     /** returns the fit intensity of evaluated spectrum number 'spectrumNum'
         (the maximum intensity int the fit region of the spectrum). */
     float GetFitIntensity(unsigned long spectrumNum) const { return (IsValidSpectrumIndex(spectrumNum)) ? m_specInfo[spectrumNum].m_fitIntensity : 0; }
-
-    /** returns the electronic offset in spectrum number 'spectrumNum' */
-    float GetElectronicOffset(unsigned long spectrumNum) const { return (IsValidSpectrumIndex(spectrumNum)) ? m_specInfo[spectrumNum].m_offset : 0; }
 
     /** returns true if the spectra have been evaluated for the supplied specie.
         @param specie - a string containing the name of the specie to

@@ -588,51 +588,6 @@ T Min(T* pBuffer, long bufLen)
     return minValue;
 }
 
-/** This function finds the 'N' lowest values in the supplied array.
-        On successfull return the array 'output' will be filled with the N lowest
-        values in the input array, sorted in ascending order.
-        @param array - the array to look into
-        @param nElements - the number of elements in the supplied array
-        @param output - the output array, must be at least 'N'- elements long
-        @param N - the number of values to take out.    */
-template <class T>
-bool FindNLowest(const T array[], long nElements, T output[], int N, int* indices = NULL)
-{
-    for (int i = 0; i < N; ++i)
-    {
-        output[i] = 1e16; // to get some initial value
-    }
-
-    // loop through all elements in the array
-    for (int i = 0; i < nElements; ++i)
-    {
-
-        // compare this element with all elements in the output array.
-        for (int j = 0; j < N; ++j)
-        {
-            if (array[i] < output[j])
-            {
-                // If we found a higher value, shift all other values down one step...
-                for (int k = N - 1; k > j; --k)
-                {
-                    output[k] = output[k - 1];
-                    if (indices)
-                    {
-                        indices[k] = indices[k - 1];
-                    }
-                }
-                output[j] = array[i];
-                if (indices)
-                {
-                    indices[j] = i;
-                }
-                break;
-            }
-        }
-    }
-    return true;
-}
-
 /** This function calculates the average value of all the elements
         in the supplied array.
         @param array - the array of which to calculate the average value

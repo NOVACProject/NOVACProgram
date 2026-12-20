@@ -56,9 +56,6 @@ public:
     */
     void SetSerialPort(int serialID, int COMPort, int baudrate, int parity, int length, int stopBit, int flowControl);
 
-    /**Set default serial port parameters*/
-    void SetDefaultPort();
-
     /**Send one character command*/
     void SendCommand(BYTE command);
 
@@ -138,8 +135,6 @@ public:
 
     /**get file  size  from list*/
     long GetListFileSize(char* fileName);
-
-    RETURN_CODE Test();
 
     /**Start */
     bool Start();

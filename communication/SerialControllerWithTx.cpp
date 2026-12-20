@@ -108,19 +108,6 @@ void CSerialControllerWithTx::SetSerialPort(int serialID, int COMPort, int baudr
     }
 }
 
-void CSerialControllerWithTx::SetDefaultPort()
-{
-    sourceBufferPointer = 0;
-    //  m_mainIndex     = 0;
-    m_Port.baudrate = 115200;
-    m_Port.COMPort = 1;
-    m_Port.length = 8;
-    m_Port.parity = 0;
-    m_Port.stopBit = ONESTOPBIT;
-    m_Port.fRTS = RTS_CONTROL_ENABLE;
-    m_Port.fCTS = TRUE;
-}
-
 int CSerialControllerWithTx::InitCommandLine()
 {
     char command[2];
@@ -609,18 +596,6 @@ int CSerialControllerWithTx::ParseMode(CString string)
     }
     //  printf("mode= %d\n,1-user,2-both,3-shell\n",modeIndex);
     return modeIndex;
-}
-RETURN_CODE CSerialControllerWithTx::Test()
-{
-    //download cfg.txt
-    SetDefaultPort();
-    if (InitialSerialPort() == 0)
-    {
-        printf("can not initiate serial port\n");
-        return FAIL;
-    }
-
-    return SUCCESS;
 }
 bool CSerialControllerWithTx::Start()
 {

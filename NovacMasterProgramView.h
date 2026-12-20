@@ -119,7 +119,6 @@ public:
     afx_msg void OnUpdateChangeUnitOfFluxToTonDay(CCmdUI* pCmdUI);
     afx_msg void OnUpdateChangeUnitOfColumnToPPMM(CCmdUI* pCmdUI);
     afx_msg void OnUpdateChangeUnitOfColumnToMolecCm2(CCmdUI* pCmdUI);
-    afx_msg void OnUpdateMenuSummarizeFluxData(CCmdUI* pCmdUI);
     afx_msg void OnUpdateMenuViewInstrumenttab(CCmdUI* pCmdUI);
     afx_msg void OnSize(UINT nType, int cx, int cy);
     afx_msg void OnAnalysisCalibrateSpectrometer();
