@@ -120,14 +120,14 @@ int CSFTPCom::Connect(LPCTSTR siteName, LPCTSTR userName, LPCTSTR password, int 
         return 0;
     }
 
-    returnCode = curl_easy_setopt(m_FtpConnection->curlHandle, CURLOPT_PORT, portNumber);
+    returnCode = curl_easy_setopt(m_FtpConnection->curlHandle, CURLOPT_PORT, static_cast<long>(portNumber));
     if (returnCode != CURLE_OK)
     {
         m_ErrorMsg.Format("Failed to set port: %s", curl_easy_strerror(returnCode));
         return 0;
     }
 
-    returnCode = curl_easy_setopt(m_FtpConnection->curlHandle, CURLOPT_PROTOCOLS, CURLPROTO_SFTP);
+    returnCode = curl_easy_setopt(m_FtpConnection->curlHandle, CURLOPT_PROTOCOLS_STR, "sftp");
     if (returnCode != CURLE_OK)
     {
         m_ErrorMsg.Format("Failed to set SFTP-protocol: %s", curl_easy_strerror(returnCode));
